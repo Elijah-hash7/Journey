@@ -1,28 +1,22 @@
-// Get the elements we need to interact with
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
-const aboutSection = document.getElementById('about');
 
-// Add click event listener to the menu toggle button
-menuToggle.addEventListener('click', function () {
-    // Toggle the 'active' class on the nav links
+// Toggle mobile menu when clicking the hamburger icon
+menuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('active');
 });
 
-// Optional: Close the menu when a link is clicked (good UX)
+// Close mobile menu when clicking any nav link
 navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', function (e) {
-        // Prevent default behavior if needed (for smooth scrolling)
-        e.preventDefault();
-
-        // Remove the 'active' class to close the menu
+    link.addEventListener('click', () => {
         navLinks.classList.remove('active');
-
-        // If the clicked link is for the About section, show it
-        if (link.getAttribute('href') === '#about') {
-            aboutSection.classList.add('show');
-            // Scroll to the about section smoothly
-            aboutSection.scrollIntoView({ behavior: 'smooth' });
-        }
     });
+});
+
+// Optional: Close menu if user clicks outside of it
+document.addEventListener('click', (e) => {
+    if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('active');
+    }
 });
